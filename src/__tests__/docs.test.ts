@@ -36,6 +36,12 @@ describe("redocPage", () => {
 });
 
 describe("GET /docs", () => {
+  it("ルート (/) は /docs/spec にリダイレクト", async () => {
+    const res = await app.request("/");
+    expect(res.status).toBe(302);
+    expect(res.headers.get("location")).toBe("/docs/spec");
+  });
+
   it("/docs は /docs/spec にリダイレクト", async () => {
     const res = await app.request("/docs");
     expect(res.status).toBe(302);
