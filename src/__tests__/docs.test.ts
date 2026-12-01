@@ -27,8 +27,9 @@ describe("renderMarkdownPage", () => {
 describe("redocPage", () => {
   it("Redoc のスクリプトと spec-url を含む", () => {
     const html = redocPage();
-    expect(html).toContain('<redoc spec-url="/docs/openapi.yaml"></redoc>');
-    expect(html).toContain(`<script src="${REDOC_SCRIPT}"></script>`);
+    expect(html).toContain('<redoc spec-url="/docs/openapi.yaml" disable-telemetry="true"></redoc>');
+    // Redoc 3 の standalone バンドルは ES モジュールなので type="module" 必須
+    expect(html).toContain(`<script type="module" src="${REDOC_SCRIPT}"></script>`);
     expect(REDOC_SCRIPT).toMatch(/redoc@\d+\.\d+\.\d+\//); // バージョン固定
     expect(html).toContain('<a href="/docs/api" aria-current="page">');
   });
