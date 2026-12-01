@@ -48,6 +48,8 @@ pnpm lint         # eslint src/
 ### 全体構成
 - Hono フレームワーク（Node.js）、port 8080（`PORT` 環境変数で変更可）
 - TypeScript 6 系（typescript-eslint が TS 7 未対応のため固定）
+- pnpm 12（`package.json` の `packageManager` で固定。lockfile にも pnpm 自身のバージョンが記録される）
+  - 依存パッケージのビルドスクリプトは `pnpm-workspace.yaml` の `allowBuilds` で許可/不許可を明示する（未設定だと `pnpm install` がエラーになる）
 
 ### ディレクトリ
 - `src/index.ts`: サーバー起動
@@ -56,3 +58,7 @@ pnpm lint         # eslint src/
 - `src/lib/generator.ts`: 予報 JSON の生成（地域 ID + 日付シードで決定的）
 - `src/lib/random.ts`, `src/lib/time.ts`: 乱数・JST 日時ユーティリティ
 - `src/data/areas.ts`: 142 地点の定義、`src/data/weathers.ts`: 天気コード表
+
+### コンテナ・CI
+- `Dockerfile`: マルチステージビルド（node:24-alpine、本番依存と `dist/` のみを含む、非 root の `node` ユーザーで実行）
+- `.github/workflows/container.yml`: PR と main への push で lint・テスト・ビルドとイメージのビルドを実行。main への push 時のみ `ghcr.io/cupperservice/weather-forecast` に push（タグ: `latest`, `sha-<短縮SHA>`、linux/amd64）
