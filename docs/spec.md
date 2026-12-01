@@ -15,7 +15,7 @@
 - 2 つの形式は同じレスポンスを返す。
 - CORS を許可する（`Access-Control-Allow-Origin: *`）。
 - JSON は本家と同じく 4 スペースのインデントで返す。
-- 詳細は [backend/openapi.yaml](../backend/openapi.yaml) を参照。
+- 詳細は [openapi.yaml](openapi.yaml) を参照。
 
 ### エラー時（本家の実測に合わせた挙動）
 

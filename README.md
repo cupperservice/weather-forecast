@@ -31,4 +31,4 @@ pnpm lint         # eslint src/
 ## ドキュメント
 
 - 機能仕様: [docs/spec.md](docs/spec.md)
-- API 仕様: [backend/openapi.yaml](backend/openapi.yaml)
+- API 仕様: [docs/openapi.yaml](docs/openapi.yaml)
