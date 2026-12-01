@@ -11,8 +11,9 @@
 | --- | --- | --- |
 | GET | `/api/forecast?city={地域ID}` | 天気予報を取得（クエリ形式） |
 | GET | `/api/forecast/city/{地域ID}` | 天気予報を取得（パス形式） |
+| GET | `/api/areas?min={下限}&max={上限}` | 今日の降水確率で地域を検索（独自拡張） |
 
-- 2 つの形式は同じレスポンスを返す。
+- `/api/forecast` の 2 つの形式は同じレスポンスを返す。
 - CORS を許可する（`Access-Control-Allow-Origin: *`）。
 - JSON は本家と同じく 4 スペースのインデントで返す。
 - 詳細は [openapi.yaml](openapi.yaml) を参照。
@@ -23,6 +24,51 @@
 | --- | --- | --- |
 | 地域 ID が未定義・不正（例: `999999`, `abc`） | 200 | `{"error": "The specified city ID is invalid."}` |
 | `city` を指定しない（`/api/forecast`） | 404 | `{"message": ""}` |
+
+## 降水確率による地域検索（独自拡張）
+
+本家にはない、このサーバー独自の API。今日の降水確率が指定した範囲に入る地域の一覧を返す。
+
+### リクエスト
+
+`GET /api/areas?min={下限}&max={上限}`
+
+| パラメータ | 必須 | 説明 |
+| --- | --- | --- |
+| `min` | 任意 | 降水確率の下限（%、0〜100 の整数、この値を含む）。省略時は 0 |
+| `max` | 任意 | 降水確率の上限（%、0〜100 の整数、この値を含む）。省略時は 100 |
+
+- 両方省略すると全 142 地点を返す。
+
+### 判定方法
+
+- 対象は **今日（JST）** のみ。
+- 時間帯ごと（T00_06〜T18_24）の降水確率の **最大値** で判定する。
+- すでに過ぎた時間帯（`/api/forecast` で `"--%"` になる時間帯）は判定に使わない。
+- 値は `/api/forecast` の今日（`forecasts[0]`）の `chanceOfRain` と同じものを使うため、両 API の結果は常に整合する。
+
+### レスポンス
+
+```json
+{
+    "date": "2026-12-01",
+    "count": 1,
+    "areas": [
+        { "id": "400040", "city": "久留米", "district": "筑後地方", "prefecture": "福岡県", "area": "九州" }
+    ]
+}
+```
+
+- `date`: 判定対象の日付（今日、`YYYY-MM-DD`）
+- `count`: 該当した地域の数
+- `areas`: 該当した地域の地点情報（primary_area.xml の並び順）。降水確率や天気は含めない
+
+### エラー
+
+| 条件 | HTTP ステータス | レスポンス |
+| --- | --- | --- |
+| `min` / `max` が 0〜100 の整数でない | 400 | `{"error": "min and max must be integers between 0 and 100."}` |
+| `min` が `max` より大きい | 400 | `{"error": "min must be less than or equal to max."}` |
 
 ## 地域 ID
 
