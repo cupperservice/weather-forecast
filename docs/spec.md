@@ -29,6 +29,7 @@
 
 | パス | 内容 |
 | --- | --- |
+| `/`（ルート） | `/docs/spec` にリダイレクト |
 | `/docs` | `/docs/spec` にリダイレクト |
 | `/docs/spec` | 機能仕様（この spec.md を HTML に変換して表示） |
 | `/docs/api` | API 仕様（openapi.yaml を Redoc で表示） |

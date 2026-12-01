@@ -10,3 +10,6 @@ app.use("/api/*", cors({ origin: "*" }));
 app.route("/api/forecast", forecast);
 app.route("/api/areas", areas);
 app.route("/docs", docs);
+
+// ルートはドキュメント（機能仕様）へリダイレクト
+app.get("/", (c) => c.redirect("/docs/spec", 302));

@@ -17,7 +17,7 @@ curl http://localhost:8080/api/forecast/city/400040
 curl 'http://localhost:8080/api/areas?min=50&max=80'
 ```
 
-起動後、ブラウザで http://localhost:8080/docs を開くと、機能仕様（`/docs/spec`）と API 仕様（`/docs/api`、Redoc）を閲覧できます。
+起動後、ブラウザで http://localhost:8080/ （または `/docs`）を開くと、機能仕様（`/docs/spec`）と API 仕様（`/docs/api`、Redoc）を閲覧できます。
 
 天気予報の取得はパス形式（`/api/forecast/city/{地域ID}`）のみ対応しています（本家のクエリ形式 `?city=` は提供しません）。
 
