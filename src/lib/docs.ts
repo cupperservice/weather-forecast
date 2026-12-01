@@ -78,11 +78,16 @@ export function renderMarkdownPage(markdown: string): string {
   return layout(titleOf(markdown, "ドキュメント"), "spec", `<main>${html}</main>`);
 }
 
-/** Redoc で openapi.yaml を表示するページ */
+/**
+ * Redoc で openapi.yaml を表示するページ。
+ * - Redoc 3 の standalone バンドルは ES モジュールなので type="module" で読み込む
+ *   （通常の script では `export` で構文エラーになり何も表示されない）
+ * - 閲覧者の利用状況が Redocly に送信されないよう、テレメトリーを無効化する
+ */
 export function redocPage(specUrl = "/docs/openapi.yaml"): string {
   return layout(
     "API 仕様",
     "api",
-    `<redoc spec-url="${escapeHtml(specUrl)}"></redoc>\n<script src="${REDOC_SCRIPT}"></script>`,
+    `<redoc spec-url="${escapeHtml(specUrl)}" disable-telemetry="true"></redoc>\n<script type="module" src="${REDOC_SCRIPT}"></script>`,
   );
 }
