@@ -17,7 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
    - 失敗したら原因を直して、再実行する。実行できなかったテストがある場合は、その理由を報告する。
 3. **仕様の変更をドキュメントに反映する**
    - 機能の変更は [docs/spec.md](docs/spec.md)
-   - API の変更は [openapi.yaml](backend/openapi.yaml)
+   - API の変更は [openapi.yaml](docs/openapi.yaml)
    - 構成やコマンドの変更は、この CLAUDE.md と [README.md](README.md)
 
 ## Gitルール
@@ -30,7 +30,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 仕様
 
 - 機能仕様: [docs/spec.md](docs/spec.md)（weather.tsukumijima.net 互換 API、ランダム生成の仕様）
-- API 仕様: [backend/openapi.yaml](backend/openapi.yaml)
+- API 仕様: [docs/openapi.yaml](docs/openapi.yaml)
 
 ## コマンド
 ```bash
