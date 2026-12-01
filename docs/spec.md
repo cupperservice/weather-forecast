@@ -3,27 +3,25 @@
 ## 概要
 
 [天気予報 API（livedoor 天気互換）](https://weather.tsukumijima.net/) と互換性のある API を提供する。
-エンドポイント・レスポンスの JSON 構造・エラー時の挙動は本家に合わせる。天気データは実データではなく、擬似乱数で生成する。
+レスポンスの JSON 構造・エラー時の挙動は本家に合わせる。エンドポイントは本家のパス形式（`/api/forecast/city/{地域ID}`）のみ提供し、クエリ形式（`/api/forecast?city={地域ID}`）は提供しない。天気データは実データではなく、擬似乱数で生成する。
 
 ## エンドポイント
 
 | メソッド | パス | 説明 |
 | --- | --- | --- |
-| GET | `/api/forecast?city={地域ID}` | 天気予報を取得（クエリ形式） |
-| GET | `/api/forecast/city/{地域ID}` | 天気予報を取得（パス形式） |
+| GET | `/api/forecast/city/{地域ID}` | 天気予報を取得 |
 | GET | `/api/areas?min={下限}&max={上限}` | 今日の降水確率で地域を検索（独自拡張） |
 
-- `/api/forecast` の 2 つの形式は同じレスポンスを返す。
 - CORS を許可する（`Access-Control-Allow-Origin: *`）。
 - JSON は本家と同じく 4 スペースのインデントで返す。
 - 詳細は [openapi.yaml](openapi.yaml) を参照。
 
-### エラー時（本家の実測に合わせた挙動）
+### エラー時
 
 | 条件 | HTTP ステータス | レスポンス |
 | --- | --- | --- |
 | 地域 ID が未定義・不正（例: `999999`, `abc`） | 200 | `{"error": "The specified city ID is invalid."}` |
-| `city` を指定しない（`/api/forecast`） | 404 | `{"message": ""}` |
+| クエリ形式（`/api/forecast`、`/api/forecast?city={地域ID}`） | 404 | `{"message": ""}`（本家の city 未指定時と同じ） |
 
 ## ドキュメントの閲覧
 
@@ -61,8 +59,8 @@
 
 - 対象は **今日（JST）** のみ。
 - 時間帯ごと（T00_06〜T18_24）の降水確率の **最大値** で判定する。
-- すでに過ぎた時間帯（`/api/forecast` で `"--%"` になる時間帯）は判定に使わない。
-- 値は `/api/forecast` の今日（`forecasts[0]`）の `chanceOfRain` と同じものを使うため、両 API の結果は常に整合する。
+- すでに過ぎた時間帯（天気予報 API で `"--%"` になる時間帯）は判定に使わない。
+- 値は天気予報 API（`/api/forecast/city/{地域ID}`）の今日（`forecasts[0]`）の `chanceOfRain` と同じものを使うため、両 API の結果は常に整合する。
 
 ### レスポンス
 
