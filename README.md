@@ -28,6 +28,27 @@ pnpm test:watch   # vitest（ウォッチモード）
 pnpm lint         # eslint src/
 ```
 
+## コンテナイメージ
+
+main ブランチへの push（PR のマージ）時に GitHub Actions がイメージをビルドし、GitHub Container Registry に push します（linux/amd64）。
+PR ではテストとイメージのビルド確認のみ行い、push はしません。
+
+```bash
+docker pull ghcr.io/cupperservice/weather-forecast:latest
+docker run --rm -p 8080:8080 ghcr.io/cupperservice/weather-forecast:latest
+```
+
+| タグ | 内容 |
+| --- | --- |
+| `latest` | main の最新 |
+| `sha-<短縮SHA>` | 各コミット |
+
+ローカルでビルドする場合:
+
+```bash
+docker build -t weather-forecast .
+```
+
 ## ドキュメント
 
 - 機能仕様: [docs/spec.md](docs/spec.md)
