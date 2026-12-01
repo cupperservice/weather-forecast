@@ -1,40 +1,18 @@
 openapi: 3.0.3
 info:
   title: 天気予報 API（weather.tsukumijima.net 互換・ランダム生成）
-  version: 1.1.0
+  version: 2.0.0
   description: |
     https://weather.tsukumijima.net/ と互換性のある天気予報 API。
     天気データは「地域 ID + 日付」をシードにした擬似乱数で生成する（同じ日・同じ地域なら同じ結果）。
+    天気予報の取得はパス形式（/api/forecast/city/{city}）のみ対応し、本家のクエリ形式（/api/forecast?city=）は提供しない。
 servers:
   - url: /
     description: このサーバー
 paths:
-  /api/forecast:
-    get:
-      summary: 天気予報を取得（クエリ形式）
-      parameters:
-        - name: city
-          in: query
-          required: true
-          description: 地域 ID（primary_area.xml の 6 桁 ID）
-          schema: { type: string, example: "400040" }
-      responses:
-        "200":
-          description: 天気予報。地域 ID が不正な場合もステータス 200 でエラー JSON を返す
-          content:
-            application/json:
-              schema:
-                oneOf:
-                  - $ref: "#/components/schemas/ForecastResponse"
-                  - $ref: "#/components/schemas/InvalidCityError"
-        "404":
-          description: city が指定されていない
-          content:
-            application/json:
-              schema: { $ref: "#/components/schemas/NotFound" }
   /api/forecast/city/{city}:
     get:
-      summary: 天気予報を取得（パス形式）
+      summary: 天気予報を取得
       parameters:
         - name: city
           in: path
@@ -111,11 +89,6 @@ components:
       required: [error]
       properties:
         error: { type: string, example: "The specified city ID is invalid." }
-    NotFound:
-      type: object
-      required: [message]
-      properties:
-        message: { type: string, example: "" }
     Temperature:
       type: object
       required: [celsius, fahrenheit]

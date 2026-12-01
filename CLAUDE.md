@@ -54,7 +54,7 @@ pnpm lint         # eslint src/
 ### ディレクトリ
 - `src/index.ts`: サーバー起動
 - `src/app.ts`: Hono アプリ定義（テストは `app.request()` で叩く）
-- `src/routes/forecast.ts`: `/api/forecast` のルーティング・エラー応答
+- `src/routes/forecast.ts`: `/api/forecast/city/:city` のルーティング・エラー応答（クエリ形式は提供せず 404）
 - `src/routes/areas.ts`: `/api/areas`（降水確率による地域検索、独自拡張）のルーティング・パラメータ検証
 - `src/lib/search.ts`: 降水確率による地域検索（`/api/forecast` と同じ生成結果を使う）
 - `src/lib/json.ts`: 4 スペースインデントの JSON 応答
