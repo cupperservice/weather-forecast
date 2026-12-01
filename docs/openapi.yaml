@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: 天気予報 API（weather.tsukumijima.net 互換・ランダム生成）
-  version: 2.0.0
+  version: 2.1.0
   description: |
     https://weather.tsukumijima.net/ と互換性のある天気予報 API。
     天気データは「地域 ID + 日付」をシードにした擬似乱数で生成する（同じ日・同じ地域なら同じ結果）。
@@ -64,8 +64,39 @@ paths:
                     enum:
                       - min and max must be integers between 0 and 100.
                       - min must be less than or equal to max.
+  /healthz:
+    get:
+      summary: ヘルスチェック（liveness）
+      description: Kubernetes の livenessProbe 用。プロセスが HTTP に応答できれば 200 を返す。
+      responses:
+        "200":
+          description: 正常
+          headers:
+            Cache-Control:
+              schema: { type: string, example: no-store }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthStatus" }
+  /readyz:
+    get:
+      summary: ヘルスチェック（readiness）
+      description: Kubernetes の readinessProbe 用。トラフィックを受けられる状態なら 200 を返す（現時点では /healthz と同じ判定）。
+      responses:
+        "200":
+          description: 正常
+          headers:
+            Cache-Control:
+              schema: { type: string, example: no-store }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthStatus" }
 components:
   schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [ok] }
     AreaSummary:
       type: object
       required: [id, city, district, prefecture, area]

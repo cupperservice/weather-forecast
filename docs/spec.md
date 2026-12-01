@@ -23,6 +23,20 @@
 | 地域 ID が未定義・不正（例: `999999`, `abc`） | 200 | `{"error": "The specified city ID is invalid."}` |
 | クエリ形式（`/api/forecast`、`/api/forecast?city={地域ID}`） | 404 | `{"message": ""}`（本家の city 未指定時と同じ） |
 
+## ヘルスチェック
+
+Kubernetes の probe から利用するエンドポイント。
+
+| パス | 用途 | 正常時の応答 |
+| --- | --- | --- |
+| `GET /healthz` | livenessProbe（プロセスが生きているか） | 200 `{"status": "ok"}` |
+| `GET /readyz` | readinessProbe（トラフィックを受けられるか） | 200 `{"status": "ok"}` |
+
+- 外部依存（DB など）がなく、天気データもメモリ上で生成するため、現時点ではどちらも「HTTP に応答できれば正常」とする。readiness の判定を将来追加できるよう、エンドポイントは分けている。
+- `Cache-Control: no-store` を付け、キャッシュさせない。
+- `HEAD` リクエストにも応答する。
+- API（`/api/*`）ではないため CORS ヘッダーは付けない。
+
 ## ドキュメントの閲覧
 
 サーバーを起動すると、このドキュメントと API 仕様をブラウザで閲覧できる（独自拡張）。

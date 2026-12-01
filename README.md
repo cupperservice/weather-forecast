@@ -55,6 +55,28 @@ docker run --rm -p 8080:8080 ghcr.io/cupperservice/weather-forecast:latest
 docker build -t weather-forecast .
 ```
 
+## Kubernetes
+
+ヘルスチェック用に `/healthz`（liveness）と `/readyz`（readiness）を用意しています。probe の設定例:
+
+```yaml
+containers:
+  - name: weather-forecast
+    image: ghcr.io/cupperservice/weather-forecast:latest
+    ports:
+      - containerPort: 8080
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      periodSeconds: 10
+    readinessProbe:
+      httpGet:
+        path: /readyz
+        port: 8080
+      periodSeconds: 5
+```
+
 ## ドキュメント
 
 - 機能仕様: [docs/spec.md](docs/spec.md)
