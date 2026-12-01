@@ -13,6 +13,9 @@ pnpm dev          # http://localhost:8080 で起動（PORT 環境変数で変更
 ```bash
 curl http://localhost:8080/api/forecast/city/400040
 curl 'http://localhost:8080/api/forecast?city=400040'
+
+# 今日の降水確率（最大値）が 50〜80% の地域を検索（独自拡張）
+curl 'http://localhost:8080/api/areas?min=50&max=80'
 ```
 
 地域 ID は [primary_area.xml](https://weather.tsukumijima.net/primary_area.xml) の 142 地点に対応しています。

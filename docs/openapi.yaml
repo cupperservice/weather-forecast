@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: 天気予報 API（weather.tsukumijima.net 互換・ランダム生成）
-  version: 1.0.0
+  version: 1.1.0
   description: |
     https://weather.tsukumijima.net/ と互換性のある天気予報 API。
     天気データは「地域 ID + 日付」をシードにした擬似乱数で生成する（同じ日・同じ地域なら同じ結果）。
@@ -49,8 +49,62 @@ paths:
                 oneOf:
                   - $ref: "#/components/schemas/ForecastResponse"
                   - $ref: "#/components/schemas/InvalidCityError"
+  /api/areas:
+    get:
+      summary: 今日の降水確率で地域を検索（独自拡張）
+      description: |
+        今日（JST）の降水確率の最大値が min 以上 max 以下の地域を返す。
+        すでに過ぎた時間帯（"--%"）は判定に使わない。値は /api/forecast の今日の chanceOfRain と同じ。
+      parameters:
+        - name: min
+          in: query
+          required: false
+          description: 降水確率の下限（%、この値を含む）。省略時は 0
+          schema: { type: integer, minimum: 0, maximum: 100, example: 50 }
+        - name: max
+          in: query
+          required: false
+          description: 降水確率の上限（%、この値を含む）。省略時は 100
+          schema: { type: integer, minimum: 0, maximum: 100, example: 80 }
+      responses:
+        "200":
+          description: 該当した地域の一覧
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AreaSearchResult" }
+        "400":
+          description: min / max が不正、または min が max より大きい
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [error]
+                properties:
+                  error:
+                    type: string
+                    enum:
+                      - min and max must be integers between 0 and 100.
+                      - min must be less than or equal to max.
 components:
   schemas:
+    AreaSummary:
+      type: object
+      required: [id, city, district, prefecture, area]
+      properties:
+        id: { type: string, example: "400040" }
+        city: { type: string, example: 久留米 }
+        district: { type: string, example: 筑後地方 }
+        prefecture: { type: string, example: 福岡県 }
+        area: { type: string, example: 九州 }
+    AreaSearchResult:
+      type: object
+      required: [date, count, areas]
+      properties:
+        date: { type: string, format: date, description: 判定対象の日付（今日）, example: "2026-12-01" }
+        count: { type: integer, example: 1 }
+        areas:
+          type: array
+          items: { $ref: "#/components/schemas/AreaSummary" }
     InvalidCityError:
       type: object
       required: [error]
