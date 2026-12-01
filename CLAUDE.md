@@ -58,6 +58,7 @@ pnpm lint         # eslint src/
 - `src/routes/areas.ts`: `/api/areas`（降水確率による地域検索、独自拡張）のルーティング・パラメータ検証
 - `src/lib/search.ts`: 降水確率による地域検索（`/api/forecast` と同じ生成結果を使う）
 - `src/lib/json.ts`: 4 スペースインデントの JSON 応答
+- `src/routes/docs.ts`, `src/lib/docs.ts`: `/docs` 配下でドキュメントを配信（spec.md を marked で HTML 化、openapi.yaml を Redoc で表示）。`docs/` は実行時に読むので、Docker イメージにも含める
 - `src/lib/generator.ts`: 予報 JSON の生成（地域 ID + 日付シードで決定的）
 - `src/lib/random.ts`, `src/lib/time.ts`: 乱数・JST 日時ユーティリティ
 - `src/data/areas.ts`: 142 地点の定義、`src/data/weathers.ts`: 天気コード表

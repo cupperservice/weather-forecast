@@ -6,7 +6,8 @@ info:
     https://weather.tsukumijima.net/ と互換性のある天気予報 API。
     天気データは「地域 ID + 日付」をシードにした擬似乱数で生成する（同じ日・同じ地域なら同じ結果）。
 servers:
-  - url: http://localhost:8080
+  - url: /
+    description: このサーバー
 paths:
   /api/forecast:
     get:
