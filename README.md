@@ -18,6 +18,8 @@ curl 'http://localhost:8080/api/forecast?city=400040'
 curl 'http://localhost:8080/api/areas?min=50&max=80'
 ```
 
+起動後、ブラウザで http://localhost:8080/docs を開くと、機能仕様（`/docs/spec`）と API 仕様（`/docs/api`、Redoc）を閲覧できます。
+
 地域 ID は [primary_area.xml](https://weather.tsukumijima.net/primary_area.xml) の 142 地点に対応しています。
 
 ## コマンド

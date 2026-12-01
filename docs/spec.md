@@ -25,6 +25,22 @@
 | 地域 ID が未定義・不正（例: `999999`, `abc`） | 200 | `{"error": "The specified city ID is invalid."}` |
 | `city` を指定しない（`/api/forecast`） | 404 | `{"message": ""}` |
 
+## ドキュメントの閲覧
+
+サーバーを起動すると、このドキュメントと API 仕様をブラウザで閲覧できる（独自拡張）。
+
+| パス | 内容 |
+| --- | --- |
+| `/docs` | `/docs/spec` にリダイレクト |
+| `/docs/spec` | 機能仕様（この spec.md を HTML に変換して表示） |
+| `/docs/api` | API 仕様（openapi.yaml を Redoc で表示） |
+| `/docs/openapi.yaml` | openapi.yaml をそのまま返す（`Content-Type: application/yaml`） |
+
+- ファイルはリクエストごとに `docs/` から読むため、編集内容はサーバーを再起動しなくても反映される。
+- Redoc のスクリプトは CDN（jsDelivr）から読み込むため、`/docs/api` の表示にはブラウザがインターネットに接続できる必要がある。
+- `/docs` 配下は API ではないため CORS ヘッダーを付けない。
+- コンテナイメージにも `docs/` を含める。
+
 ## 降水確率による地域検索（独自拡張）
 
 本家にはない、このサーバー独自の API。今日の降水確率が指定した範囲に入る地域の一覧を返す。
